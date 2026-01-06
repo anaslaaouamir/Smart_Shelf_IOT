@@ -1,0 +1,495 @@
+[
+    {
+        "id": "2f92c541f0cdaf60",
+        "type": "tab",
+        "label": "Flux 1",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "d3fe45de555b0e95",
+        "type": "serial-port",
+        "name": "",
+        "serialport": "COM7",
+        "serialbaud": "9600",
+        "databits": 8,
+        "parity": "none",
+        "stopbits": 1,
+        "waitfor": "",
+        "dtr": "none",
+        "rts": "none",
+        "cts": "none",
+        "dsr": "none",
+        "newline": "\\n",
+        "bin": "false",
+        "out": "char",
+        "addchar": "",
+        "responsetimeout": 10000
+    },
+    {
+        "id": "d61389c3427ec3c0",
+        "type": "ui_tab",
+        "name": "Home",
+        "icon": "dashboard",
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "ad9b646ccfa595b7",
+        "type": "ui_base",
+        "theme": {
+            "name": "theme-light",
+            "lightTheme": {
+                "default": "#0094CE",
+                "baseColor": "#0094CE",
+                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif",
+                "edited": true,
+                "reset": false
+            },
+            "darkTheme": {
+                "default": "#097479",
+                "baseColor": "#097479",
+                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif",
+                "edited": false
+            },
+            "customTheme": {
+                "name": "Untitled Theme 1",
+                "default": "#4B7930",
+                "baseColor": "#4B7930",
+                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif"
+            },
+            "themeState": {
+                "base-color": {
+                    "default": "#0094CE",
+                    "value": "#0094CE",
+                    "edited": false
+                },
+                "page-titlebar-backgroundColor": {
+                    "value": "#0094CE",
+                    "edited": false
+                },
+                "page-backgroundColor": {
+                    "value": "#fafafa",
+                    "edited": false
+                },
+                "page-sidebar-backgroundColor": {
+                    "value": "#ffffff",
+                    "edited": false
+                },
+                "group-textColor": {
+                    "value": "#1bbfff",
+                    "edited": false
+                },
+                "group-borderColor": {
+                    "value": "#ffffff",
+                    "edited": false
+                },
+                "group-backgroundColor": {
+                    "value": "#ffffff",
+                    "edited": false
+                },
+                "widget-textColor": {
+                    "value": "#111111",
+                    "edited": false
+                },
+                "widget-backgroundColor": {
+                    "value": "#0094ce",
+                    "edited": false
+                },
+                "widget-borderColor": {
+                    "value": "#ffffff",
+                    "edited": false
+                },
+                "base-font": {
+                    "value": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif"
+                }
+            },
+            "angularTheme": {
+                "primary": "indigo",
+                "accents": "blue",
+                "warn": "red",
+                "background": "grey",
+                "palette": "light"
+            }
+        },
+        "site": {
+            "name": "Node-RED Dashboard",
+            "hideToolbar": "false",
+            "allowSwipe": "false",
+            "lockMenu": "false",
+            "allowTempTheme": "true",
+            "dateFormat": "DD/MM/YYYY",
+            "sizes": {
+                "sx": 48,
+                "sy": 48,
+                "gx": 6,
+                "gy": 6,
+                "cx": 6,
+                "cy": 6,
+                "px": 0,
+                "py": 0
+            }
+        }
+    },
+    {
+        "id": "b1955d8910b01b3c",
+        "type": "ui_group",
+        "name": "Default",
+        "tab": "d61389c3427ec3c0",
+        "order": 1,
+        "disp": true,
+        "width": 6,
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "6cfda92f0d98c264",
+        "type": "ui_tab",
+        "name": "Home",
+        "icon": "dashboard",
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "8375f347ddedb128",
+        "type": "ui_group",
+        "name": "Default",
+        "tab": "6cfda92f0d98c264",
+        "order": 1,
+        "disp": true,
+        "width": 6,
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "3ebf648a5b1b9753",
+        "type": "ui_tab",
+        "name": "Home",
+        "icon": "dashboard",
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "ba6fad14adf6f4d0",
+        "type": "ui_group",
+        "name": "Default",
+        "tab": "3ebf648a5b1b9753",
+        "order": 1,
+        "disp": true,
+        "width": 6,
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "596f41abc73d313f",
+        "type": "mqtt-broker",
+        "name": "",
+        "broker": "broker.hivemq.com",
+        "port": 1883,
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": 4,
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "8cc5772e9001bb35",
+        "type": "serial in",
+        "z": "2f92c541f0cdaf60",
+        "name": "",
+        "serial": "d3fe45de555b0e95",
+        "x": 270,
+        "y": 520,
+        "wires": [
+            [
+                "590585b120ef2f05"
+            ]
+        ]
+    },
+    {
+        "id": "590585b120ef2f05",
+        "type": "json",
+        "z": "2f92c541f0cdaf60",
+        "name": "",
+        "property": "payload",
+        "action": "",
+        "pretty": false,
+        "x": 490,
+        "y": 440,
+        "wires": [
+            [
+                "429396aa3ab13795"
+            ]
+        ]
+    },
+    {
+        "id": "429396aa3ab13795",
+        "type": "change",
+        "z": "2f92c541f0cdaf60",
+        "name": "",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "payload.poids",
+                "tot": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 670,
+        "y": 340,
+        "wires": [
+            [
+                "4cb2b8d55334918b",
+                "c351d8d0a82a7e27",
+                "c2280afb53ce564d"
+            ]
+        ]
+    },
+    {
+        "id": "4cb2b8d55334918b",
+        "type": "ui_gauge",
+        "z": "2f92c541f0cdaf60",
+        "name": "",
+        "group": "8375f347ddedb128",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "gtype": "gage",
+        "title": "gauge",
+        "label": "units",
+        "format": "{{value}}",
+        "min": 0,
+        "max": "100",
+        "colors": [
+            "#00b500",
+            "#e6e600",
+            "#ca3838"
+        ],
+        "seg1": "",
+        "seg2": "",
+        "diff": false,
+        "className": "",
+        "x": 910,
+        "y": 340,
+        "wires": []
+    },
+    {
+        "id": "c351d8d0a82a7e27",
+        "type": "switch",
+        "z": "2f92c541f0cdaf60",
+        "name": "",
+        "property": "payload",
+        "propertyType": "msg",
+        "rules": [
+            {
+                "t": "lt",
+                "v": "20",
+                "vt": "num"
+            },
+            {
+                "t": "gte",
+                "v": "20",
+                "vt": "num"
+            }
+        ],
+        "checkall": "true",
+        "repair": false,
+        "outputs": 2,
+        "x": 420,
+        "y": 80,
+        "wires": [
+            [
+                "56916c05ebb71cb8"
+            ],
+            [
+                "23db52ba820e6e17"
+            ]
+        ]
+    },
+    {
+        "id": "56916c05ebb71cb8",
+        "type": "change",
+        "z": "2f92c541f0cdaf60",
+        "name": "",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "RUPTURE DE STOCK",
+                "tot": "str"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 690,
+        "y": 40,
+        "wires": [
+            [
+                "2d891a3a3736aacb",
+                "d820698da29cc82c"
+            ]
+        ]
+    },
+    {
+        "id": "23db52ba820e6e17",
+        "type": "change",
+        "z": "2f92c541f0cdaf60",
+        "name": "",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "STOCK OK.",
+                "tot": "str"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 690,
+        "y": 120,
+        "wires": [
+            [
+                "2d891a3a3736aacb",
+                "d820698da29cc82c"
+            ]
+        ]
+    },
+    {
+        "id": "2d891a3a3736aacb",
+        "type": "ui_text",
+        "z": "2f92c541f0cdaf60",
+        "group": "8375f347ddedb128",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "État du Stock",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 890,
+        "y": 80,
+        "wires": []
+    },
+    {
+        "id": "1bb7f3a8e9fa3c53",
+        "type": "debug",
+        "z": "2f92c541f0cdaf60",
+        "name": "debug 2",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1220,
+        "y": 420,
+        "wires": []
+    },
+    {
+        "id": "c2280afb53ce564d",
+        "type": "mqtt out",
+        "z": "2f92c541f0cdaf60",
+        "name": "",
+        "topic": "magasin/etagere1/poids",
+        "qos": "",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "596f41abc73d313f",
+        "x": 990,
+        "y": 480,
+        "wires": []
+    },
+    {
+        "id": "461ec37a01d0d753",
+        "type": "mqtt in",
+        "z": "2f92c541f0cdaf60",
+        "name": "",
+        "topic": "magasin/etagere1/#",
+        "qos": "2",
+        "datatype": "auto-detect",
+        "broker": "596f41abc73d313f",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 1150,
+        "y": 320,
+        "wires": [
+            [
+                "1bb7f3a8e9fa3c53"
+            ]
+        ]
+    },
+    {
+        "id": "d820698da29cc82c",
+        "type": "mqtt out",
+        "z": "2f92c541f0cdaf60",
+        "name": "",
+        "topic": "magasin/etagere1/alerte",
+        "qos": "",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "596f41abc73d313f",
+        "x": 1050,
+        "y": 200,
+        "wires": []
+    },
+    {
+        "id": "2f579ebe965e1272",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-node-serialport": "2.0.3",
+            "node-red-dashboard": "3.6.6"
+        }
+    }
+]

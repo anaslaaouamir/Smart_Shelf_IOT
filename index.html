@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mon Stock Magasin - HiveMQ</title>
+    <meta charset="utf-8">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/paho-mqtt/1.0.1/mqttws31.min.js" type="text/javascript"></script>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; text-align: center; margin-top: 50px; background-color: #f4f4f9; }
+        .box { 
+            border: none; 
+            padding: 40px; 
+            display: inline-block; 
+            border-radius: 20px; 
+            background-color: white; 
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        h1 { color: #2c3e50; margin-bottom: 0;}
+        #valeur { font-size: 100px; font-weight: bold; color: #27ae60; margin: 20px 0; }
+        #status { font-weight: bold; color: #7f8c8d; }
+    </style>
+</head>
+<body>
+
+    <div class="box">
+        <h1>📦 Stock en Direct</h1>
+        <p>Données reçues via broker.hivemq.com</p>
+        <div id="valeur">-- %</div>
+        <p id="status">Connexion en cours...</p>
+    </div>
+
+    <script type="text/javascript">
+        // --- CONFIGURATION HIVEMQ ---
+        // On utilise le port 8000 qui est dédié aux WebSockets chez HiveMQ
+        var broker = "broker.hivemq.com";
+        var port = 8000;
+        var path = "/mqtt";
+        var clientID = "etudiant-stock-" + parseInt(Math.random() * 100000); 
+
+        var client = new Paho.MQTT.Client(broker, port, path, clientID);
+
+        // Quand la connexion est perdue
+        client.onConnectionLost = function (responseObject) {
+            document.getElementById("status").innerHTML = "🔴 Connexion Perdue: " + responseObject.errorMessage;
+            document.getElementById("status").style.color = "red";
+        };
+
+        // Quand un message arrive
+        client.onMessageArrived = function (message) {
+            console.log("Reçu: " + message.payloadString);
+            document.getElementById("valeur").innerHTML = message.payloadString + " %";
+            
+            // Petit effet visuel : change la couleur si rupture (<20)
+            if(parseInt(message.payloadString) < 20) {
+                document.getElementById("valeur").style.color = "#c0392b"; // Rouge
+            } else {
+                document.getElementById("valeur").style.color = "#27ae60"; // Vert
+            }
+        };
+
+        // Options de connexion
+        var options = {
+            timeout: 3,
+            onSuccess: function () {
+                document.getElementById("status").innerHTML = "🟢 Connecté au Cloud (HiveMQ)";
+                document.getElementById("status").style.color = "green";
+                // Abonnement au sujet
+                client.subscribe("magasin/etagere1/poids");
+            },
+            onFailure: function (message) {
+                document.getElementById("status").innerHTML = "🔴 Échec : " + message.errorMessage;
+                console.log("Échec connexion: " + message.errorMessage);
+            }
+        };
+
+        // Lancement de la connexion
+        client.connect(options);
+    </script>
+
+</body>
+</html>
